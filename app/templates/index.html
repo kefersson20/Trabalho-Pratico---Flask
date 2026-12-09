@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Início - Meu Microblog{% endblock %}
+
+{% block content %}
+
+<h1>Meu Microblog</h1>
+
+<section>
+    <h2>Bem-vindo, {{ current_user.username }}!</h2>
+
+    {% if current_user.photo_url %}
+        <img src="{{ current_user.photo_url }}"
+             alt="Foto de perfil"
+             class="foto-perfil">
+    {% else %}
+        <p>Você ainda não possui uma foto de perfil.</p>
+    {% endif %}
+
+    {% if current_user.bio %}
+        <p>{{ current_user.bio }}</p>
+    {% else %}
+        <p>Este usuário ainda não escreveu uma biografia.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('perfil') }}">Editar meu perfil</a>
+    </p>
+</section>
+
+<hr>
+
+<section>
+    <h2>Minha linha do tempo</h2>
+
+    <p>
+        <a href="{{ url_for('post') }}">Criar nova publicação</a>
+    </p>
+
+    {% for publication in timeline %}
+        <article class="publicacao">
+            <h3>{{ publication.author.username }}</h3>
+
+            <p>{{ publication.body }}</p>
+
+            <small>
+                {{ publication.timestamp.strftime('%d/%m/%Y às %H:%M') }}
+            </small>
+        </article>
+    {% else %}
+        <p>Ainda não existem publicações. Seja o primeiro a publicar!</p>
+    {% endfor %}
+</section>
+
+<hr>
+
+<p>
+    <a href="{{ url_for('logout') }}">Sair</a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+
+# Ambiente virtual
+flask_env/
+.venv/
+venv/
+
+# Banco de dados
+instance/
+*.db
+
+# Arquivos Python temporários
+__pycache__/
+*.py[cod]
+
+# Configurações locais e segredos
+.env
+.flaskenv
+
+# Arquivos enviados pelos usuários
+app/static/uploads/*
+!app/static/uploads/.gitkeep

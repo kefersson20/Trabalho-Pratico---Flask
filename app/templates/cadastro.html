@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cadastro - Meu Microblog{% endblock %}
+
+{% block content %}
+
+<h1>Criar conta</h1>
+
+<form method="POST">
+
+    <label for="username">Nome de usuário:</label>
+    <input
+        type="text"
+        id="username"
+        name="username"
+        required
+    >
+
+    <br><br>
+
+    <label for="password">Senha:</label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        required
+    >
+
+    <br><br>
+
+    <label for="photo_url">URL da foto de perfil:</label>
+    <input
+        type="url"
+        id="photo_url"
+        name="photo_url"
+    >
+
+    <br><br>
+
+    <label for="bio">Sobre mim:</label>
+    <textarea
+        id="bio"
+        name="bio"
+        rows="4"
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">Cadastrar</button>
+
+</form>
+
+<p>
+    Já tem uma conta?
+    <a href="{{ url_for('login') }}">Fazer login</a>
+</p>
+
+{% endblock %}

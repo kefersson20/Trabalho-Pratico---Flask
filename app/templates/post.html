@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}Nova publicação - Meu Microblog{% endblock %}
+
+{% block content %}
+
+<h1>Nova publicação</h1>
+
+<form method="POST">
+
+    <label for="body">O que você está pensando?</label>
+
+    <textarea
+        id="body"
+        name="body"
+        rows="5"
+        maxlength="140"
+        placeholder="Compartilhe uma ideia..."
+        required
+    ></textarea>
+
+    <p>
+        <small>Máximo de 140 caracteres.</small>
+    </p>
+
+    <button type="submit">Publicar</button>
+
+</form>
+
+<p>
+    <a href="{{ url_for('index') }}">Voltar ao início</a>
+</p>
+
+{% endblock %}

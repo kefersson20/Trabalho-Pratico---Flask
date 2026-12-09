@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Editar perfil - Meu Microblog{% endblock %}
+
+{% block content %}
+
+<h1>Editar meu perfil</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label for="photo">Escolher foto de perfil:</label>
+
+    <input
+        type="file"
+        id="photo"
+        name="photo"
+        accept="image/*"
+    >
+
+    <br><br>
+
+    <label for="bio">Sobre mim:</label>
+
+    <textarea
+        id="bio"
+        name="bio"
+        rows="5"
+        maxlength="500"
+        placeholder="Escreva um pouco sobre você..."
+    >{{ current_user.bio or '' }}</textarea>
+
+    <br><br>
+
+    <button type="submit">Salvar alterações</button>
+
+</form>
+
+<p>
+    <a href="{{ url_for('index') }}">Voltar ao início</a>
+</p>
+
+{% endblock %}
